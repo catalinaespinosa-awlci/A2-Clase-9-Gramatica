@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clase 9 · Práctica — Pretérito imperfecto de subjuntivo</title>
+<style>
+/* =========================================================================
+   ESPAÑOL MÉDICO · A2 · CLASE 9 — SISTEMA DE PRÁCTICA
+   Diseño derivado de la slide "¡Vamos a practicar!": verde bosque + crema,
+   títulos serif, círculos sage, panel navy de la cita.
+   ========================================================================= */
+:root{
+  --cream:#F7F2E7;
+  --cream-2:#FBF7EE;
+  --paper:#FEFCF6;
+  --forest:#4F6B33;      /* verde primario (botones, acentos) */
+  --forest-deep:#3A5124; /* hover / oscuro */
+  --olive:#6C8A44;       /* relleno de progreso, enlaces */
+  --sage:#DCE3CE;        /* tinte de íconos / chips */
+  --sage-soft:#EBEFE1;
+  --navy:#16324F;        /* navy profundo (panel de cita, paneles) */
+  --navy-soft:#22456A;
+  --ink:#2B322A;         /* texto */
+  --ink-soft:#616B5B;
+  --line:#E4DECB;
+  --line-soft:#EDE7D6;
+  --ok:#3B7A4B; --ok-bg:#E7F1E6; --ok-line:#BEDCC0;
+  --err:#B44B34; --err-bg:#FBEBE5; --err-line:#EBCBBE;
+  --shadow:0 1px 2px rgba(22,50,79,.05), 0 10px 30px rgba(22,50,79,.07);
+  --shadow-lg:0 22px 55px rgba(22,50,79,.15);
+  --r:16px;
+  --serif:Cambria,"Georgia",serif;
+  --sans:Calibri,"Segoe UI",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:var(--sans);color:var(--ink);line-height:1.55;
+  background:
+    radial-gradient(1200px 480px at 82% -8%, #EFF2E4 0%, transparent 60%),
+    radial-gradient(900px 500px at -6% 108%, #EDEAD8 0%, transparent 55%),
+    var(--cream);
+  min-height:100vh;
+}
+h1,h2,h3{font-family:var(--serif);font-weight:700;color:var(--navy)}
+a{color:var(--forest-deep)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* ---------- barra superior + progreso global ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(247,242,231,.9);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:18px;height:62px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit;flex:none}
+.brand .logo{width:38px;height:38px;border-radius:10px;background:var(--forest);color:#fff;
+  display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:17px;box-shadow:var(--shadow)}
+.brand b{font-family:var(--serif);font-size:15px;color:var(--navy);display:block;line-height:1.1}
+.brand small{display:block;font-size:11px;font-weight:600;color:var(--ink-soft);letter-spacing:.06em;text-transform:uppercase}
+.topnav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.topnav a{font-size:13px;font-weight:600;color:var(--ink-soft);text-decoration:none;
+  padding:7px 11px;border-radius:9px;transition:.15s}
+.topnav a:hover{background:var(--sage-soft);color:var(--forest-deep)}
+.topnav a.on{background:var(--forest);color:#fff}
+.gbar-shell{height:4px;background:var(--sage-soft)}
+.gbar{height:100%;width:0;background:linear-gradient(90deg,var(--olive),var(--forest));transition:width .5s ease}
+
+/* ---------- vistas ---------- */
+.view{display:none}
+.view.active{display:block;animation:fade .4s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ---------- PORTADA (mirrors slide) ---------- */
+.hero{padding:52px 0 20px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--forest-deep);
+  background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:7px 15px;box-shadow:var(--shadow)}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--forest)}
+.hero h1{font-size:clamp(38px,6vw,62px);line-height:1.02;margin:18px 0 0;color:var(--navy);letter-spacing:-.01em}
+.hero .tick{width:76px;height:4px;background:var(--forest);border-radius:3px;margin:16px 0 20px}
+.hero .lead{font-size:clamp(16px,2vw,19px);max-width:60ch;color:var(--ink);margin:0}
+.hero .lead b{color:var(--forest-deep);border-bottom:2px solid var(--sage);padding-bottom:1px}
+
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:start;margin-top:34px}
+@media(max-width:900px){.split{grid-template-columns:1fr}}
+
+/* pilares */
+.pillars{display:flex;flex-direction:column;gap:2px}
+.pillar{display:flex;gap:16px;padding:16px 4px;border-bottom:1px solid var(--line-soft)}
+.pillar:last-child{border-bottom:0}
+.pillar .ic{flex:none;width:46px;height:46px;border-radius:12px;background:var(--sage);
+  display:grid;place-items:center;color:var(--forest-deep)}
+.pillar .ic svg{width:24px;height:24px}
+.pillar h3{margin:0 0 2px;font-size:17px;color:var(--navy)}
+.pillar p{margin:0;font-size:14px;color:var(--ink-soft)}
+
+.youcan{margin-top:20px;display:flex;gap:16px;align-items:center;background:var(--forest);
+  color:#fff;border-radius:16px;padding:18px 22px;box-shadow:var(--shadow)}
+.youcan .ic{flex:none;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.16);
+  display:grid;place-items:center}
+.youcan .ic svg{width:23px;height:23px;color:#fff}
+.youcan b{font-family:var(--serif);font-size:17px;display:block}
+.youcan p{margin:2px 0 0;font-size:14px;color:#EAF0DF}
+
+/* panel derecho: cita + comenzar */
+.rightcol{display:flex;flex-direction:column;gap:22px}
+.quote{position:relative;background:var(--navy);color:#fff;border-radius:20px;padding:30px 30px 26px;
+  box-shadow:var(--shadow-lg);overflow:hidden}
+.quote::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%, rgba(108,138,68,.55), transparent 70%)}
+.quote .mark{width:48px;height:48px;border-radius:50%;background:var(--forest);display:grid;place-items:center;
+  font-family:var(--serif);font-size:34px;line-height:1;color:#fff;margin-bottom:16px}
+.quote p{font-family:var(--serif);font-size:21px;line-height:1.35;margin:0;position:relative}
+.quote .by{margin-top:16px;font-size:14px;font-weight:700;color:#A9C58A;position:relative}
+
+.start{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:24px;
+  display:flex;align-items:center;gap:18px;box-shadow:var(--shadow)}
+.start .ic{flex:none;width:52px;height:52px;border-radius:13px;background:var(--sage);display:grid;place-items:center;color:var(--forest-deep)}
+.start .ic svg{width:27px;height:27px}
+.start .txt{flex:1}
+.start .txt b{font-family:var(--serif);font-size:18px;color:var(--navy);display:block}
+.start .txt small{color:var(--ink-soft);font-size:13.5px}
+.btn-go{flex:none}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;
+  font-family:var(--sans);font-weight:700;font-size:15px;border-radius:12px;border:1px solid transparent;
+  padding:12px 20px;transition:.16s;text-decoration:none}
+.btn.primary{background:var(--forest);color:#fff;box-shadow:var(--shadow)}
+.btn.primary:hover{background:var(--forest-deep);transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.btn.ghost{background:var(--paper);color:var(--forest-deep);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--sage);background:var(--sage-soft)}
+.btn.mini{padding:9px 14px;font-size:13.5px}
+.btn.arrow svg{width:20px;height:20px;transition:transform .18s}
+.btn.arrow:hover svg{transform:translateX(4px)}
+
+/* rejilla de módulos en portada */
+.mods-h{font-family:var(--serif);color:var(--navy);font-size:24px;margin:44px 0 6px}
+.mods-sub{color:var(--ink-soft);font-size:14.5px;margin:0 0 20px}
+.mods{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding-bottom:52px}
+@media(max-width:820px){.mods{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.mods{grid-template-columns:1fr}}
+.mod-card{position:relative;display:flex;flex-direction:column;text-decoration:none;color:inherit;
+  background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;overflow:hidden;
+  box-shadow:var(--shadow);transition:.18s}
+.mod-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--sage)}
+.mod-card::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--forest)}
+.mod-card .mrow{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.mod-card .mnum{flex:none;width:36px;height:36px;border-radius:10px;background:var(--sage);color:var(--forest-deep);
+  display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:16px}
+.mod-card .mkind{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--forest-deep)}
+.mod-card h3{margin:0;font-size:18.5px;line-height:1.12}
+.mod-card p{margin:6px 0 14px;font-size:13.8px;color:var(--ink-soft);flex:1}
+.mod-card .mfoot{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mod-card .mchip{font-size:12px;font-weight:600;color:var(--ink-soft);background:var(--cream-2);
+  border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.mod-card .mchip.done{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok)}
+.mod-card .go{font-weight:700;color:var(--forest-deep);font-size:13.5px;display:inline-flex;gap:6px;align-items:center}
+.mod-card .go svg{width:16px;height:16px;transition:transform .18s}
+.mod-card:hover .go svg{transform:translateX(3px)}
+
+/* ---------- cabecera de módulo ---------- */
+.mhead{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--forest) 0%,var(--forest-deep) 100%);
+  color:#fff;border-radius:0 0 26px 26px;box-shadow:var(--shadow)}
+.mhead::after{content:"";position:absolute;right:-60px;top:-70px;width:240px;height:240px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%, rgba(255,255,255,.14), transparent 70%)}
+.mhead .wrap{padding:26px 24px 30px;position:relative}
+.crumbs{font-size:13px;color:#DCE7CD;margin-bottom:8px}
+.crumbs a{color:#DCE7CD;text-decoration:none;font-weight:600}
+.crumbs a:hover{text-decoration:underline}
+.mhead .mkind2{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#C7DBB0}
+.mhead h1{color:#fff;font-size:clamp(26px,4vw,36px);margin:4px 0 6px;line-height:1.08}
+.mhead p{margin:0;max-width:64ch;color:#EAF1DF;font-size:15px}
+.mhead .htag{display:inline-block;margin-top:14px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);
+  border-radius:999px;padding:5px 13px;font-size:12.5px;font-weight:600}
+
+.mbody{padding:26px 0 60px}
+
+/* recordatorio de regla */
+.rule-note{background:var(--navy);color:#fff;border-radius:16px;padding:18px 22px;margin-bottom:22px;box-shadow:var(--shadow)}
+.rule-note h4{margin:0 0 6px;font-family:var(--serif);font-size:16px;color:#fff}
+.rule-note p{margin:0;font-size:13.8px;color:#D7E2EF}
+.rule-note code{background:rgba(255,255,255,.14);border-radius:6px;padding:1px 7px;font-size:13px;color:#B8D69A}
+
+/* tarjetas de ejercicio */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;
+  margin-bottom:18px;box-shadow:var(--shadow)}
+.card .chead{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.card .cnum{flex:none;width:30px;height:30px;border-radius:8px;background:var(--sage);color:var(--forest-deep);
+  display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:14px}
+.card .chead h2{margin:0;font-size:19px}
+.card .chead .csub{margin-left:auto;font-size:12.5px;color:var(--ink-soft)}
+
+/* ---------- ítems (opción múltiple) ---------- */
+.q{padding:16px 0;border-top:1px dashed var(--line);animation:none}
+.q:first-of-type{border-top:0}
+.q .qn{display:inline-block;font-size:12px;font-weight:700;color:var(--forest-deep);
+  background:var(--sage-soft);border-radius:6px;padding:1px 8px;margin-bottom:8px}
+.q .qtext{font-size:15.5px;color:var(--ink);margin:0 0 12px}
+.q .qtext em{font-style:normal;color:var(--ink-soft)}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{display:flex;gap:11px;align-items:flex-start;cursor:pointer;border:1px solid var(--line);border-radius:11px;
+  padding:11px 14px;background:var(--cream-2);transition:.14s}
+.opt:hover{border-color:var(--sage);background:var(--sage-soft)}
+.opt input{margin-top:3px;accent-color:var(--forest)}
+.opt .ot{font-size:14.5px;color:var(--ink)}
+.opt.good{background:var(--ok-bg);border-color:var(--ok-line)}
+.opt.bad{background:var(--err-bg);border-color:var(--err-line)}
+.opt.miss{border-color:var(--ok-line);box-shadow:inset 0 0 0 1px var(--ok-line)}
+.expl{margin-top:10px;font-size:13.6px;border-radius:10px;padding:10px 13px;display:none}
+.expl.show{display:block}
+.expl.ok{background:var(--ok-bg);color:#2b5c39;border:1px solid var(--ok-line)}
+.expl.no{background:var(--err-bg);color:#8f3a26;border:1px solid var(--err-line)}
+.expl b{color:inherit}
+
+/* ---------- ítems de escritura (drill) ---------- */
+.drill{display:flex;flex-direction:column;gap:12px}
+.ditem{border-top:1px dashed var(--line);padding-top:14px}
+.ditem:first-child{border-top:0;padding-top:0}
+.ditem .drow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15.5px;color:var(--ink)}
+.ditem .dn{flex:none;width:24px;height:24px;border-radius:6px;background:var(--sage-soft);color:var(--forest-deep);
+  display:grid;place-items:center;font-weight:700;font-size:12.5px}
+.ditem .prompt b{color:var(--navy)}
+.ditem .verbtag{color:var(--forest-deep);font-weight:700}
+.gap-in{font-family:var(--sans);font-size:15px;color:var(--ink);background:var(--cream-2);
+  border:1.5px solid var(--line);border-radius:9px;padding:8px 12px;min-width:150px;transition:.14s;outline:none}
+.gap-in:focus{border-color:var(--forest);background:#fff;box-shadow:0 0 0 3px rgba(79,107,51,.14)}
+.ditem.good .gap-in{border-color:var(--ok-line);background:var(--ok-bg)}
+.ditem.bad .gap-in{border-color:var(--err-line);background:var(--err-bg)}
+.dfb{font-size:13.4px;margin-top:7px;display:none}
+.dfb.show{display:block}
+.dfb .tick{font-weight:700}
+.dfb.good{color:#2b5c39}
+.dfb.bad{color:#8f3a26}
+.dfb .sol{font-weight:700;color:var(--forest-deep)}
+
+/* barra de comprobación + puntuación */
+.exam-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.score{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--ink-soft);font-weight:600}
+.prog{width:120px;height:8px;border-radius:5px;background:var(--sage-soft);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--olive),var(--forest));transition:width .45s}
+
+/* escritura abierta + modelo */
+.open textarea{width:100%;min-height:96px;resize:vertical;font-family:var(--sans);font-size:15px;color:var(--ink);
+  background:var(--cream-2);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;outline:none}
+.open textarea:focus{border-color:var(--forest);background:#fff;box-shadow:0 0 0 3px rgba(79,107,51,.14)}
+.model{margin-top:12px;display:none;background:var(--sage-soft);border:1px solid var(--sage);border-radius:12px;padding:14px 16px}
+.model.show{display:block}
+.model h5{margin:0 0 6px;font-family:var(--serif);color:var(--navy);font-size:14.5px}
+.model ul{margin:0;padding-left:18px;font-size:14px;color:var(--ink)}
+.model li{margin:3px 0}
+.selfmark{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.selfmark button{cursor:pointer;font-family:var(--sans);font-weight:600;font-size:13px;border-radius:999px;
+  border:1px solid var(--line);background:var(--paper);color:var(--ink-soft);padding:7px 14px;transition:.14s}
+.selfmark button:hover{border-color:var(--forest);color:var(--forest-deep)}
+.selfmark button.sel{background:var(--forest);border-color:var(--forest);color:#fff}
+
+.mnav{display:flex;justify-content:space-between;gap:12px;margin-top:26px;flex-wrap:wrap}
+
+/* ---------- PROGRESO (dashboard) ---------- */
+.dash-hero{padding:30px 0 8px}
+.dash-hero h1{font-size:clamp(28px,4vw,40px);margin:0 0 4px}
+.dash-hero p{margin:0;color:var(--ink-soft);font-size:15px}
+.overall{display:flex;align-items:center;gap:26px;background:var(--navy);color:#fff;border-radius:20px;
+  padding:26px 30px;margin:20px 0 24px;box-shadow:var(--shadow-lg);flex-wrap:wrap}
+.ring{--p:0;flex:none;width:118px;height:118px;border-radius:50%;display:grid;place-items:center;
+  background:conic-gradient(var(--olive) calc(var(--p)*1%), rgba(255,255,255,.16) 0);position:relative}
+.ring::before{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--navy)}
+.ring b{position:relative;font-family:var(--serif);font-size:30px}
+.overall .otxt b{font-family:var(--serif);font-size:22px;display:block}
+.overall .otxt p{margin:4px 0 0;color:#CFDBE9;font-size:14px;max-width:46ch}
+.dash-list{display:flex;flex-direction:column;gap:12px;padding-bottom:20px}
+.drow2{display:flex;align-items:center;gap:16px;background:var(--paper);border:1px solid var(--line);
+  border-radius:14px;padding:14px 18px;box-shadow:var(--shadow);text-decoration:none;color:inherit;transition:.15s}
+.drow2:hover{border-color:var(--sage);transform:translateX(3px)}
+.drow2 .dmn{flex:none;width:34px;height:34px;border-radius:9px;background:var(--sage);color:var(--forest-deep);
+  display:grid;place-items:center;font-family:var(--serif);font-weight:700}
+.drow2 .dinfo{flex:1;min-width:0}
+.drow2 .dinfo b{font-family:var(--serif);color:var(--navy);font-size:15.5px;display:block}
+.drow2 .dinfo .dbar{margin-top:6px;height:7px;border-radius:5px;background:var(--sage-soft);overflow:hidden}
+.drow2 .dinfo .dbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--olive),var(--forest));transition:width .5s}
+.drow2 .dscore{flex:none;font-weight:700;color:var(--forest-deep);font-size:14px;min-width:56px;text-align:right}
+.dash-actions{display:flex;gap:10px;margin:6px 0 46px;flex-wrap:wrap}
+
+/* ---------- pie ---------- */
+footer{border-top:1px solid var(--line);background:var(--cream-2)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:22px 24px}
+footer .copy{font-family:var(--serif);font-weight:700;color:var(--navy);font-size:14px}
+footer .meta{font-size:12.5px;color:var(--ink-soft)}
+footer a.up{font-size:13px;font-weight:600;color:var(--forest-deep);text-decoration:none}
+
+/* accesibilidad / impresión */
+:focus-visible{outline:3px solid rgba(79,107,51,.45);outline-offset:2px;border-radius:6px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{.topbar,.mnav,.exam-bar .btn,footer a.up{display:none}.view{display:block!important}}
+</style>
+</head>
+<body>
+
+<!-- ===================== BARRA SUPERIOR ===================== -->
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#inicio">
+      <span class="logo">Em</span>
+      <span><b>¡Vamos a practicar!</b><small>Español Médico · A2 · Clase 9</small></span>
+    </a>
+    <nav class="topnav" id="topnav">
+      <a href="#inicio" data-r="inicio">Inicio</a>
+      <a href="#practica-1" data-r="practica-1">1 · Reconoce</a>
+      <a href="#practica-2" data-r="practica-2">2 · Forma</a>
+      <a href="#practica-3" data-r="practica-3">3 · Completa</a>
+      <a href="#practica-4" data-r="practica-4">4 · Transforma</a>
+      <a href="#practica-5" data-r="practica-5">5 · Corrige</a>
+      <a href="#practica-6" data-r="practica-6">6 · Aplica</a>
+      <a href="#progreso" data-r="progreso">Progreso</a>
+    </nav>
+  </div>
+  <div class="gbar-shell"><div class="gbar" id="gbar"></div></div>
+</header>
+
+<main>
+
+<!-- ===================== PORTADA ===================== -->
+<section class="view" id="view-inicio">
+  <div class="wrap hero">
+    <span class="eyebrow">Clase 9 · Práctica</span>
+    <h1>¡Vamos a practicar!</h1>
+    <div class="tick"></div>
+    <p class="lead">Es hora de aplicar lo que has aprendido. Aquí tienes una serie de actividades interactivas para seguir fortaleciendo tu dominio del <b>pretérito imperfecto de subjuntivo</b> en contextos clínicos reales.</p>
+
+    <div class="split">
+      <div class="pillars">
+        <div class="pillar">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg></span>
+          <div><h3>Práctica guiada</h3><p>Ejercicios para reconocer y formar correctamente el subjuntivo.</p></div>
+        </div>
+        <div class="pillar">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 3 3 3 0 0 0 3-1 3 3 0 0 0 3 1 3 3 0 0 0 3-3 3 3 0 0 0 2-5 3 3 0 0 0-2-5 3 3 0 0 0-3-3 3 3 0 0 0-3 1 3 3 0 0 0-3-1Z"/><path d="M12 5v14"/></svg></span>
+          <div><h3>Contextos clínicos reales</h3><p>Situaciones de medicina, investigación e innovación para aplicar el subjuntivo.</p></div>
+        </div>
+        <div class="pillar">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-5A8 8 0 1 1 21 12Z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></span>
+          <div><h3>Retroalimentación inmediata</h3><p>Recibe correcciones y explicaciones para seguir mejorando.</p></div>
+        </div>
+        <div class="pillar">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l3-4 3 2 4-6"/></svg></span>
+          <div><h3>Progreso visible</h3><p>Avanza a tu ritmo y consolida tu aprendizaje paso a paso.</p></div>
+        </div>
+
+        <div class="youcan">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2c3 2 5 6 5 10a5 5 0 0 1-10 0c0-4 2-8 5-10Z"/><path d="M9 21l1.5-3M15 21l-1.5-3"/><circle cx="12" cy="10" r="1.6"/></svg></span>
+          <div><b>¡Tú puedes!</b><p>Cada práctica te acerca a una comunicación más precisa, profesional y efectiva.</p></div>
+        </div>
+      </div>
+
+      <div class="rightcol">
+        <div class="quote">
+          <div class="mark">“</div>
+          <p>La práctica constante transforma el conocimiento en competencia.</p>
+          <div class="by">— Aprende. Aplica. Transforma.</div>
+        </div>
+        <div class="start">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/><path d="M10 9l3 2-3 2"/></svg></span>
+          <div class="txt"><b>Empieza cuando quieras</b><small>Seis módulos interactivos + tu panel de progreso.</small></div>
+          <a class="btn primary arrow btn-go" href="#practica-1">Comenzar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="mods-h">Actividades interactivas</h2>
+    <p class="mods-sub">Elige un módulo. Puedes hacerlos en cualquier orden y volver cuando quieras.</p>
+    <div class="mods" id="mods"></div>
+  </div>
+</section>
+
+<!-- ===================== MÓDULOS (se rellenan por JS) ===================== -->
+<section class="view" id="view-practica-1"><div class="mhead"><div class="wrap" id="head-1"></div></div><div class="wrap mbody" id="body-1"></div></section>
+<section class="view" id="view-practica-2"><div class="mhead"><div class="wrap" id="head-2"></div></div><div class="wrap mbody" id="body-2"></div></section>
+<section class="view" id="view-practica-3"><div class="mhead"><div class="wrap" id="head-3"></div></div><div class="wrap mbody" id="body-3"></div></section>
+<section class="view" id="view-practica-4"><div class="mhead"><div class="wrap" id="head-4"></div></div><div class="wrap mbody" id="body-4"></div></section>
+<section class="view" id="view-practica-5"><div class="mhead"><div class="wrap" id="head-5"></div></div><div class="wrap mbody" id="body-5"></div></section>
+<section class="view" id="view-practica-6"><div class="mhead"><div class="wrap" id="head-6"></div></div><div class="wrap mbody" id="body-6"></div></section>
+
+<!-- ===================== PROGRESO ===================== -->
+<section class="view" id="view-progreso">
+  <div class="wrap dash-hero">
+    <span class="eyebrow">Progreso visible</span>
+    <h1 style="margin-top:14px">Tu panel de práctica</h1>
+    <p>Cada módulo suma a tu dominio del pretérito imperfecto de subjuntivo. Tus resultados se guardan en este dispositivo.</p>
+    <div class="overall">
+      <div class="ring" id="ring"><b id="ringpct">0%</b></div>
+      <div class="otxt">
+        <b id="ovtitle">Empieza tu práctica</b>
+        <p id="ovmsg">Completa los módulos para ver aquí tu avance. Aprende. Aplica. Transforma.</p>
+      </div>
+    </div>
+    <div class="dash-list" id="dashlist"></div>
+    <div class="dash-actions">
+      <a class="btn primary" href="#practica-1">Seguir practicando</a>
+      <button class="btn ghost" id="resetprog">Reiniciar mi progreso</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="copy">© Catalina Espinosa Ramos</span>
+    <span class="meta">Español Médico · Nivel A2 · Clase 9 — Práctica interactiva</span>
+    <a class="up" href="#inicio">↑ Volver al inicio</a>
+  </div>
+</footer>
+
+<script>
+/* =========================================================================
+   1. CONTENIDO DE LOS MÓDULOS
+   ========================================================================= */
+const MODULES = [
+  {k:"m1", route:"practica-1", num:1, kind:"Práctica guiada", title:"Reconoce el subjuntivo",
+   sub:"¿Indicativo o subjuntivo?", type:"mcq",
+   desc:"Decide cuándo el contexto exige el pretérito imperfecto de subjuntivo y cuándo no.",
+   tag:"8 preguntas · opción múltiple",
+   rule:{h:"¿Cuándo se usa?", p:"El pretérito imperfecto de subjuntivo aparece tras verbos de deseo, petición o influencia en pasado (<code>pidió que</code>, <code>era importante que</code>), en condicionales hipotéticas (<code>si + subjuntivo</code>), con <code>como si</code> y con <code>ojalá</code>. Si solo se informa de un hecho (<code>dijo que</code> = información), se usa indicativo."}},
+
+  {k:"m2", route:"practica-2", num:2, kind:"Práctica guiada", title:"Forma el subjuntivo",
+   sub:"Conjugación", type:"drill",
+   desc:"Escribe la forma correcta. Se aceptan las dos terminaciones (-ra / -se).",
+   tag:"12 verbos · escribe la forma",
+   rule:{h:"Cómo se forma", p:"Parte de la <b>3.ª persona del plural del pretérito indefinido</b>, quita <code>-ron</code> y añade <code>-ra/-ras/-ra/-ramos/-ran</code> o <code>-se/-ses/-se/-semos/-sen</code>. Ej.: <code>siguieron → siguie- → siguiera/siguiese</code>. La forma <em>nosotros</em> lleva tilde: <code>siguiéramos</code>."}},
+
+  {k:"m3", route:"practica-3", num:3, kind:"Contexto clínico", title:"Completa el caso",
+   sub:"Rellena el hueco", type:"drill",
+   desc:"Completa cada frase clínica con el verbo entre paréntesis en imperfecto de subjuntivo.",
+   tag:"10 frases · escribe la forma",
+   rule:{h:"Fíjate en el disparador", p:"Localiza la expresión que exige subjuntivo (<code>era necesario que</code>, <code>recomendó que</code>, <code>si… </code>, <code>ojalá</code>, <code>aunque</code>) y conjuga en pasado. Se aceptan <code>-ra</code> y <code>-se</code>, con o sin tilde."}},
+
+  {k:"m4", route:"practica-4", num:4, kind:"Transformación", title:"De presente a pasado",
+   sub:"Transforma la frase", type:"transform",
+   desc:"Lee la frase en presente y complétala en pasado con el verbo en imperfecto de subjuntivo.",
+   tag:"6 frases · transforma",
+   rule:{h:"Presente → pasado", p:"Cuando el verbo principal pasa a pasado (<code>recomienda → recomendó</code>, <code>es importante → era importante</code>), el subjuntivo presente pasa a <b>imperfecto</b>: <code>tomes → tomaras</code>, <code>sea → fuera</code>."}},
+
+  {k:"m5", route:"practica-5", num:5, kind:"Corrección", title:"Encuentra el error",
+   sub:"Corrige la forma", type:"correction",
+   desc:"Cada frase tiene un verbo mal conjugado (en negrita). Escribe la forma correcta en imperfecto de subjuntivo.",
+   tag:"6 frases · corrige",
+   rule:{h:"Detecta y corrige", p:"Un disparador de subjuntivo con un verbo en indicativo es un error frecuente. Sustituye la forma marcada por el imperfecto de subjuntivo correcto."}},
+
+  {k:"m6", route:"practica-6", num:6, kind:"Aplicación", title:"Aplica en la consulta",
+   sub:"Situaciones reales", type:"applied",
+   desc:"Elige la mejor opción para cada situación clínica y, al final, redacta tu propia recomendación.",
+   tag:"5 situaciones + 1 redacción",
+   rule:{h:"Comunicación profesional", p:"El imperfecto de subjuntivo permite recomendar con cortesía (<code>sería recomendable que…</code>), plantear hipótesis (<code>si el paciente…</code>) y expresar deseos (<code>ojalá…</code>, <code>quisiera…</code>) en la práctica clínica."}}
+];
+
+/* --- M1: reconocimiento (opción múltiple) --- */
+const M1 = [
+  {q:"El médico recomendó que el paciente ___ la medicación cada mañana.",
+   o:["toma","tomara","tomará"], a:1,
+   e:"«Recomendó que» es un verbo de influencia en pasado → imperfecto de subjuntivo: <b>tomara</b> (o tomase)."},
+  {q:"Si el implante ___ como se espera, María reduciría las inyecciones.",
+   o:["funcionara","funciona","funcionará"], a:0,
+   e:"Condición hipotética: <b>si + imperfecto de subjuntivo</b> + condicional. <b>funcionara/funcionase</b>."},
+  {q:"Era importante que ella ___ bien informada antes de decidir.",
+   o:["estaba","estuviera","estará"], a:1,
+   e:"«Era importante que» exige subjuntivo en pasado: <b>estuviera</b> (o estuviese)."},
+  {q:"La enfermera dijo que el paciente ___ mejor cada día. (informa de un hecho)",
+   o:["se sentía","se sintiera","se sienta"], a:0,
+   e:"«Decir que» para informar de un hecho real usa <b>indicativo</b>: <b>se sentía</b>. Aquí no hay deseo ni influencia."},
+  {q:"Ojalá el estudio ___ resultados más prometedores.",
+   o:["muestra","mostrara","mostrará"], a:1,
+   e:"«Ojalá» + imperfecto de subjuntivo expresa un deseo poco probable: <b>mostrara/mostrase</b>."},
+  {q:"El cirujano explicaba el caso como si lo ___ de memoria.",
+   o:["sabía","supiera","sabrá"], a:1,
+   e:"«Como si» siempre va con imperfecto de subjuntivo: <b>supiera/supiese</b>."},
+  {q:"Le pedí a la Dra. González que me ___ los resultados por correo.",
+   o:["envía","enviara","enviará"], a:1,
+   e:"Verbo de petición en pasado («pedí que») → subjuntivo: <b>enviara/enviase</b>."},
+  {q:"Aunque los riesgos ___ mínimos, había que informar al paciente.",
+   o:["son","fueran","serán"], a:1,
+   e:"«Aunque» con valor hipotético + pasado → imperfecto de subjuntivo: <b>fueran/fuesen</b>."}
+];
+
+/* --- M2: conjugación --- */
+const M2 = [
+  {p:"funcionar", s:"él/ella", a:["funcionara","funcionase"], e:"funcionaron → funciona- → funcionara/funcionase"},
+  {p:"considerar", s:"ella", a:["considerara","considerase"], e:"consideraron → considera- → considerara/considerase"},
+  {p:"seguir", s:"ellos", a:["siguieran","siguiesen"], e:"siguieron → siguie- → siguieran/siguiesen (e→i)"},
+  {p:"mostrar", s:"ellos", a:["mostraran","mostrasen"], e:"mostraron → mostra- → mostraran/mostrasen"},
+  {p:"decidir", s:"yo", a:["decidiera","decidiese"], e:"decidieron → decidie- → decidiera/decidiese"},
+  {p:"estar", s:"ella", a:["estuviera","estuviese"], e:"estuvieron → estuvie- → estuviera/estuviese (irregular)"},
+  {p:"ser", s:"él", a:["fuera","fuese"], e:"fueron → fue- → fuera/fuese (irregular; igual que ir)"},
+  {p:"tener", s:"nosotros", a:["tuvieramos","tuviesemos","tuviéramos","tuviésemos"], e:"tuvieron → tuvie- → tuviéramos/tuviésemos (lleva tilde)"},
+  {p:"hacer", s:"ellos", a:["hicieran","hiciesen"], e:"hicieron → hicie- → hicieran/hiciesen"},
+  {p:"poder", s:"él", a:["pudiera","pudiese"], e:"pudieron → pudie- → pudiera/pudiese"},
+  {p:"querer", s:"ella", a:["quisiera","quisiese"], e:"quisieron → quisie- → quisiera/quisiese"},
+  {p:"dar", s:"ellos", a:["dieran","diesen"], e:"dieron → die- → dieran/diesen"}
+];
+
+/* --- M3: completa el caso --- */
+const M3 = [
+  {pre:"El Dr. Pérez explicó que, si el implante ", v:"funcionar", post:" bien, María reduciría las visitas.", a:["funcionara","funcionase"], e:"Condición hipotética con «si»."},
+  {pre:"Era necesario que el paciente ", v:"seguir", post:" las indicaciones postoperatorias.", a:["siguiera","siguiese"], e:"«Era necesario que» → subjuntivo (e→i)."},
+  {pre:"La Dra. González recomendó que Juan ", v:"considerar", post:" el dispositivo Inspire.", a:["considerara","considerase"], e:"Verbo de recomendación en pasado."},
+  {pre:"Si los estudios ", v:"demostrar", post:" más seguridad, el tratamiento se aprobaría antes.", a:["demostraran","demostrasen"], e:"«Si» + subjuntivo (o→ue no afecta a esta raíz)."},
+  {pre:"El endocrino sugirió que Laura ", v:"probar", post:" el páncreas artificial.", a:["probara","probase"], e:"«Sugirió que» → subjuntivo."},
+  {pre:"Aunque los riesgos ", v:"ser", post:" bajos, había que firmar el consentimiento.", a:["fueran","fuesen"], e:"«Aunque» hipotético → fueran/fuesen."},
+  {pre:"Le pedí a la enfermera que ", v:"medir", post:" la tensión cada hora.", a:["midiera","midiese"], e:"«Pedí que» → subjuntivo (e→i)."},
+  {pre:"Ojalá el nuevo fármaco ", v:"tener", post:" menos efectos secundarios.", a:["tuviera","tuviese"], e:"«Ojalá» + subjuntivo (raíz tuv-)."},
+  {pre:"El comité pidió que el equipo ", v:"presentar", post:" más evidencia clínica.", a:["presentara","presentase"], e:"«Pidió que» → subjuntivo."},
+  {pre:"Sería ideal que el hospital ", v:"invertir", post:" en esta innovación.", a:["invirtiera","invirtiese"], e:"«Sería ideal que» → subjuntivo (e→i: invirtieron)."}
+];
+
+/* --- M4: transformación presente → pasado (hueco del verbo) --- */
+const M4 = [
+  {now:"El médico recomienda que tomes la medicación.", pre:"El médico recomendó que ", v:"tomar", post:" la medicación.", a:["tomaras","tomases"]},
+  {now:"Es importante que el paciente descanse.", pre:"Era importante que el paciente ", v:"descansar", post:".", a:["descansara","descansase"]},
+  {now:"Dudo que el tratamiento funcione.", pre:"Dudaba que el tratamiento ", v:"funcionar", post:".", a:["funcionara","funcionase"]},
+  {now:"Le pido que firme el consentimiento.", pre:"Le pedí que ", v:"firmar", post:" el consentimiento.", a:["firmara","firmase"]},
+  {now:"Espero que los resultados sean buenos.", pre:"Esperaba que los resultados ", v:"ser", post:" buenos.", a:["fueran","fuesen"]},
+  {now:"No creo que el paciente siga las instrucciones.", pre:"No creía que el paciente ", v:"seguir", post:" las instrucciones.", a:["siguiera","siguiese"]}
+];
+
+/* --- M5: corrección de errores --- */
+const M5 = [
+  {pre:"Era fundamental que el paciente ", bad:"tomó", post:" su medicación a tiempo.", a:["tomara","tomase"], e:"«Era fundamental que» exige subjuntivo pasado."},
+  {pre:"Si el implante ", bad:"funciona", post:" como se esperaba, el paciente mejoraría.", a:["funcionara","funcionase"], e:"Condicional hipotético: si + imperfecto de subjuntivo."},
+  {pre:"El médico pidió que la enfermera ", bad:"mide", post:" la glucosa.", a:["midiera","midiese"], e:"«Pidió que» → subjuntivo (e→i)."},
+  {pre:"Aunque los riesgos ", bad:"son", post:" mínimos, había que informar.", a:["fueran","fuesen"], e:"«Aunque» hipotético → fueran/fuesen."},
+  {pre:"Ojalá el estudio ", bad:"muestra", post:" buenos resultados.", a:["mostrara","mostrase"], e:"«Ojalá» + imperfecto de subjuntivo."},
+  {pre:"El cirujano hablaba como si ", bad:"sabe", post:" todas las respuestas.", a:["supiera","supiese"], e:"«Como si» siempre + imperfecto de subjuntivo."}
+];
+
+/* --- M6: aplicación (opción múltiple clínica + redacción) --- */
+const M6 = {
+  mcq:[
+    {ctx:"DMAE · María duda ante el nuevo implante.",
+     q:"¿Qué frase recomienda con cortesía y usa bien el subjuntivo?",
+     o:["Le recomiendo que lo hace ya.","Sería recomendable que considerara el implante.","Considera el implante."],
+     a:1, e:"«Sería recomendable que» + imperfecto de subjuntivo: <b>considerara</b>. Es cortés y correcto."},
+    {ctx:"Apnea · Juan no cumple con la CPAP.",
+     q:"Elige la hipótesis bien formada:",
+     o:["Si Juan usa la CPAP toda la noche, dormiría mejor.","Si Juan usara la CPAP toda la noche, dormiría mejor.","Si Juan usará la CPAP, dormiría mejor."],
+     a:1, e:"Hipótesis: <b>si + imperfecto de subjuntivo</b> (usara) + condicional (dormiría)."},
+    {ctx:"Diabetes · Se busca reducir las hipoglucemias.",
+     q:"Completa el deseo del equipo médico:",
+     o:["Ojalá el páncreas artificial reduzca…","Ojalá el páncreas artificial redujera las hipoglucemias.","Ojalá el páncreas artificial reducirá…"],
+     a:1, e:"«Ojalá» + imperfecto de subjuntivo para un deseo sobre un resultado incierto: <b>redujera</b>."},
+    {ctx:"Investigación · Revisión de un comité ético.",
+     q:"¿Cuál expresa correctamente la petición del comité (en pasado)?",
+     o:["El comité pidió que el equipo aportara más evidencia.","El comité pidió que el equipo aporta más evidencia.","El comité pidió que el equipo aportará más evidencia."],
+     a:0, e:"«Pidió que» → subjuntivo pasado: <b>aportara</b> (no «aporta» ni «aportará»)."},
+    {ctx:"Consulta · Quieres pedir algo con cortesía.",
+     q:"¿Qué forma es la más adecuada para una petición cortés?",
+     o:["Quiero consultar los resultados ahora.","Quisiera consultar los resultados con el especialista.","Querré consultar los resultados."],
+     a:1, e:"<b>Quisiera</b> (imperfecto de subjuntivo) suaviza la petición: fórmula de cortesía habitual."}
+  ],
+  open:{
+    prompt:"Redacta una recomendación para un paciente usando el pretérito imperfecto de subjuntivo. Puedes empezar por «Sería importante que usted…» o «Le recomendaría que…».",
+    models:[
+      "Sería importante que usted <b>siguiera</b> el tratamiento tal como se lo indicó el médico.",
+      "Le recomendaría que <b>consultara</b> cualquier duda antes de la intervención.",
+      "Convendría que usted <b>midiera</b> su glucosa cada mañana y anotara los valores."
+    ]
+  }
+};
+
+/* =========================================================================
+   2. UTILIDADES + PROGRESO
+   ========================================================================= */
+function norm(s){
+  return (s||"").toLowerCase().trim().replace(/\s+/g," ")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g,""); // sin tildes, robusto en Safari
+}
+function esc(s){return (s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+
+const PKEY="c9_practica_prog";
+const store={
+  get(){ try{return JSON.parse(localStorage.getItem(PKEY)||"{}");}catch(e){return {};} },
+  set(o){ try{localStorage.setItem(PKEY,JSON.stringify(o));return true;}catch(e){return false;} }
+};
+const TOTALS={m1:M1.length,m2:M2.length,m3:M3.length,m4:M4.length,m5:M5.length,m6:M6.mcq.length};
+function saveScore(k,correct,total){
+  const p=store.get(); const cur=p[k]||{c:0,t:total};
+  p[k]={c:Math.max(cur.c||0,correct),t:total,done:true};
+  store.set(p); refreshGlobal(); refreshMods();
+}
+function refreshGlobal(){
+  const p=store.get();
+  let c=0,t=0; Object.keys(TOTALS).forEach(k=>{t+=TOTALS[k]; c+=(p[k]&&p[k].c)||0;});
+  const pct=t?Math.round(c/t*100):0;
+  const g=document.getElementById("gbar"); if(g) g.style.width=pct+"%";
+}
+
+/* =========================================================================
+   3. MOTORES DE EJERCICIO
+   ========================================================================= */
+/* --- opción múltiple --- */
+function mcqBlockHTML(items,name){
+  return items.map((it,i)=>`
+    <div class="q" data-i="${i}">
+      <span class="qn">${i+1}</span>
+      <p class="qtext">${it.q.replace("___",'<em>______</em>')}</p>
+      <div class="opts">
+        ${it.o.map((o,j)=>`<label class="opt" data-j="${j}"><input type="radio" name="${name}-${i}"><span class="ot">${esc(o)}</span></label>`).join("")}
+      </div>
+      <div class="expl"></div>
+    </div>`).join("");
+}
+function wireMCQ(scope,items,modKey){
+  function grade(){
+    let correct=0;
+    scope.querySelectorAll(".q").forEach((q,i)=>{
+      const chosen=q.querySelector("input:checked");
+      const expl=q.querySelector(".expl");
+      q.querySelectorAll(".opt").forEach(o=>o.classList.remove("good","bad","miss"));
+      if(!chosen){ expl.className="expl no show"; expl.innerHTML="Selecciona una opción."; return; }
+      const j=+chosen.closest(".opt").dataset.j;
+      const ok=j===items[i].a;
+      q.querySelectorAll(".opt")[items[i].a].classList.add(ok?"good":"miss");
+      if(!ok) chosen.closest(".opt").classList.add("bad");
+      expl.className="expl show "+(ok?"ok":"no");
+      expl.innerHTML=(ok?"✓ Correcto. ":"✗ Revisa. ")+items[i].e;
+      if(ok) correct++;
+    });
+    setScore(scope,correct,items.length);
+    saveScore(modKey,correct,items.length);
+  }
+  scope.querySelector('[data-act="check"]').addEventListener("click",grade);
+  const rst=scope.querySelector('[data-act="reset"]');
+  if(rst) rst.addEventListener("click",()=>{
+    scope.querySelectorAll("input").forEach(i=>i.checked=false);
+    scope.querySelectorAll(".opt").forEach(o=>o.classList.remove("good","bad","miss"));
+    scope.querySelectorAll(".expl").forEach(e=>e.className="expl");
+    setScore(scope,0,items.length);
+  });
+}
+
+/* --- escritura (drill / completa) --- */
+function drillItemHTML(i,inner,pillTag){
+  return `<div class="ditem" data-i="${i}">
+    <div class="drow"><span class="dn">${i+1}</span> ${inner}</div>
+    <div class="dfb"></div></div>`;
+}
+function buildDrill(items,mode){
+  // mode: 'conj' | 'gap' | 'transform' | 'correction'
+  return items.map((it,i)=>{
+    let inner="";
+    if(mode==="conj"){
+      inner=`<span class="prompt"><b>${esc(it.p)}</b> <span class="verbtag">(${esc(it.s)})</span> →</span>
+             <input class="gap-in" type="text" autocomplete="off" spellcheck="false" aria-label="Forma ${i+1}">`;
+    } else if(mode==="gap"){
+      inner=`<span class="prompt">${esc(it.pre)}<span class="verbtag">(${esc(it.v)})</span></span>
+             <input class="gap-in" type="text" autocomplete="off" spellcheck="false" aria-label="Hueco ${i+1}">
+             <span class="prompt">${esc(it.post)}</span>`;
+    } else if(mode==="transform"){
+      inner=`<span class="prompt" style="width:100%;color:var(--ink-soft);font-size:14px">Presente: «${esc(it.now)}»</span>
+             <span class="prompt">${esc(it.pre)}<span class="verbtag">(${esc(it.v)})</span></span>
+             <input class="gap-in" type="text" autocomplete="off" spellcheck="false" aria-label="Transforma ${i+1}">
+             <span class="prompt">${esc(it.post)}</span>`;
+    } else if(mode==="correction"){
+      inner=`<span class="prompt">${esc(it.pre)}<b style="color:var(--err);text-decoration:line-through">${esc(it.bad)}</b>${esc(it.post)}</span>
+             <span class="prompt" style="width:100%;margin-top:2px;color:var(--ink-soft);font-size:14px">Corrección →</span>
+             <input class="gap-in" type="text" autocomplete="off" spellcheck="false" aria-label="Corrige ${i+1}">`;
+    }
+    return drillItemHTML(i,inner);
+  }).join("");
+}
+function wireDrill(scope,items,modKey){
+  const inputs=[...scope.querySelectorAll(".gap-in")];
+  function grade(reveal){
+    let correct=0;
+    inputs.forEach((inp,i)=>{
+      const item=scope.querySelectorAll(".ditem")[i];
+      const fb=item.querySelector(".dfb");
+      item.classList.remove("good","bad");
+      const ok=items[i].a.some(a=>norm(a)===norm(inp.value));
+      if(inp.value.trim()===""&&!reveal){ fb.className="dfb"; return; }
+      if(ok){ item.classList.add("good"); fb.className="dfb good show";
+        fb.innerHTML=`<span class="tick">✓ Correcto.</span>`+(items[i].e?` ${items[i].e}`:"");
+        correct++;
+      } else {
+        item.classList.add("bad"); fb.className="dfb bad show";
+        const sol=items[i].a.filter(a=>!/á|é|í|ó|ú/.test(a)).slice(0,2).join(" / ")||items[i].a.slice(0,2).join(" / ");
+        fb.innerHTML=`<span class="tick">✗ Revisa.</span> Solución: <span class="sol">${esc(sol)}</span>.`+(items[i].e?` ${items[i].e}`:"");
+        if(reveal) inp.value=items[i].a[0];
+      }
+    });
+    setScore(scope,correct,items.length);
+    saveScore(modKey,correct,items.length);
+  }
+  scope.querySelector('[data-act="check"]').addEventListener("click",()=>grade(false));
+  const rev=scope.querySelector('[data-act="reveal"]');
+  if(rev) rev.addEventListener("click",()=>grade(true));
+  const rst=scope.querySelector('[data-act="reset"]');
+  if(rst) rst.addEventListener("click",()=>{
+    inputs.forEach(i=>i.value="");
+    scope.querySelectorAll(".ditem").forEach(d=>d.classList.remove("good","bad"));
+    scope.querySelectorAll(".dfb").forEach(f=>f.className="dfb");
+    setScore(scope,0,items.length);
+  });
+  inputs.forEach(inp=>inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();grade(false);}}));
+}
+
+function setScore(scope,c,t){
+  const st=scope.querySelector(".stxt"); const bar=scope.querySelector(".prog i");
+  if(st) st.textContent=c+" / "+t;
+  if(bar) bar.style.width=(t?c/t*100:0)+"%";
+}
+function examBarHTML(total,withReveal){
+  return `<div class="exam-bar">
+    <button class="btn primary" data-act="check">Comprobar</button>
+    ${withReveal?'<button class="btn ghost mini" data-act="reveal">Ver soluciones</button>':''}
+    <button class="btn ghost mini" data-act="reset">Reiniciar</button>
+    <span class="score"><span class="prog"><i></i></span><span class="stxt">0 / ${total}</span></span>
+  </div>`;
+}
+
+/* =========================================================================
+   4. RENDER DE MÓDULOS
+   ========================================================================= */
+function headHTML(m){
+  return `<div class="crumbs"><a href="#inicio">Inicio</a> › <span>Módulo ${m.num}</span></div>
+    <div class="mkind2">${esc(m.kind)}</div>
+    <h1>${esc(m.title)}</h1>
+    <p>${esc(m.desc)}</p>
+    <span class="htag">${esc(m.tag)}</span>`;
+}
+function ruleHTML(m){
+  return `<div class="rule-note"><h4>${m.rule.h}</h4><p>${m.rule.p}</p></div>`;
+}
+function cardOpen(num,title,sub){
+  return `<div class="card"><div class="chead"><span class="cnum">${num}</span><h2>${esc(title)}</h2>${sub?`<span class="csub">${esc(sub)}</span>`:""}</div>`;
+}
+function navHTML(m){
+  const prev=m.num>1?`#practica-${m.num-1}`:"#inicio";
+  const next=m.num<6?`#practica-${m.num+1}`:"#progreso";
+  const nextLbl=m.num<6?"Siguiente módulo":"Ver mi progreso";
+  return `<div class="mnav">
+    <a class="btn ghost" href="${prev}">← Anterior</a>
+    <a class="btn primary arrow" href="${next}">${nextLbl} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" width="18" height="18"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>`;
+}
+
+const rendered={};
+function renderModule(idx){
+  const m=MODULES[idx]; if(rendered[m.k]) return;
+  document.getElementById("head-"+m.num).innerHTML=headHTML(m);
+  const body=document.getElementById("body-"+m.num);
+  let html=ruleHTML(m);
+
+  if(m.type==="mcq"){
+    html+=cardOpen(m.num,"Elige la opción correcta","opción múltiple")+
+      `<div class="mbody-inner">${mcqBlockHTML(M1,"m1")}</div>${examBarHTML(M1.length,false)}</div>`;
+  }
+  else if(m.type==="drill" && m.k==="m2"){
+    html+=cardOpen(m.num,"Conjuga en imperfecto de subjuntivo","-ra / -se")+
+      `<div class="drill">${buildDrill(M2,"conj")}</div>${examBarHTML(M2.length,true)}</div>`;
+  }
+  else if(m.type==="drill" && m.k==="m3"){
+    html+=cardOpen(m.num,"Completa cada frase clínica","rellena el hueco")+
+      `<div class="drill">${buildDrill(M3,"gap")}</div>${examBarHTML(M3.length,true)}</div>`;
+  }
+  else if(m.type==="transform"){
+    html+=cardOpen(m.num,"Reescribe en pasado","presente → imperfecto")+
+      `<div class="drill">${buildDrill(M4,"transform")}</div>${examBarHTML(M4.length,true)}</div>`;
+  }
+  else if(m.type==="correction"){
+    html+=cardOpen(m.num,"Corrige la forma verbal","escribe la corrección")+
+      `<div class="drill">${buildDrill(M5,"correction")}</div>${examBarHTML(M5.length,true)}</div>`;
+  }
+  else if(m.type==="applied"){
+    html+=cardOpen(m.num,"Elige la mejor opción clínica","5 situaciones")+
+      `<div class="mbody-inner">${mcqBlockHTML(M6.mcq,"m6")}</div>${examBarHTML(M6.mcq.length,false)}</div>`+
+      cardOpen("✎","Tu recomendación","redacción libre")+
+      `<div class="open">
+        <p class="qtext">${esc(M6.open.prompt)}</p>
+        <textarea id="m6open" placeholder="Escribe aquí tu recomendación con imperfecto de subjuntivo…"></textarea>
+        <div class="exam-bar" style="margin-top:14px;border-top:0;padding-top:0">
+          <button class="btn primary" id="m6showmodel">Ver modelos</button>
+          <span class="score" style="margin-left:auto">Autoevalúa tu frase:</span>
+        </div>
+        <div class="selfmark" id="m6self">
+          <button data-v="ok">Lo logré</button>
+          <button data-v="casi">Casi</button>
+          <button data-v="rev">A revisar</button>
+        </div>
+        <div class="model" id="m6model">
+          <h5>Modelos de referencia</h5>
+          <ul>${M6.open.models.map(x=>`<li>${x}</li>`).join("")}</ul>
+        </div>
+      </div></div>`;
+  }
+  html+=navHTML(m);
+  body.innerHTML=html;
+
+  // cablear
+  if(m.type==="mcq") wireMCQ(body,M1,"m1");
+  else if(m.k==="m2") wireDrill(body,M2,"m2");
+  else if(m.k==="m3") wireDrill(body,M3,"m3");
+  else if(m.type==="transform") wireDrill(body,M4,"m4");
+  else if(m.type==="correction") wireDrill(body,M5,"m5");
+  else if(m.type==="applied"){
+    wireMCQ(body,M6.mcq,"m6");
+    body.querySelector("#m6showmodel").addEventListener("click",()=>body.querySelector("#m6model").classList.toggle("show"));
+    body.querySelectorAll("#m6self button").forEach(b=>b.addEventListener("click",()=>{
+      body.querySelectorAll("#m6self button").forEach(x=>x.classList.remove("sel")); b.classList.add("sel");
+    }));
+    // restaurar texto abierto
+    try{ const t=localStorage.getItem("m6open_text"); if(t) body.querySelector("#m6open").value=t; }catch(e){}
+    body.querySelector("#m6open").addEventListener("input",e=>{ try{localStorage.setItem("m6open_text",e.target.value);}catch(err){} });
+  }
+  rendered[m.k]=true;
+}
+
+/* =========================================================================
+   5. PORTADA: tarjetas de módulo + PROGRESO
+   ========================================================================= */
+function refreshMods(){
+  const wrap=document.getElementById("mods"); if(!wrap) return;
+  const p=store.get();
+  wrap.innerHTML=MODULES.map(m=>{
+    const st=p[m.k]; const done=st&&st.done;
+    const chip=done?`<span class="mchip done">✓ ${st.c}/${st.t}</span>`:`<span class="mchip">${esc(m.tag.split("·")[0].trim())}</span>`;
+    return `<a class="mod-card" href="#${m.route}">
+      <div class="mrow"><span class="mnum">${m.num}</span><div><div class="mkind">${esc(m.kind)}</div></div></div>
+      <h3>${esc(m.title)}</h3>
+      <p>${esc(m.desc)}</p>
+      <div class="mfoot">${chip}
+        <span class="go">${done?"Repetir":"Empezar"} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div></a>`;
+  }).join("");
+}
+function renderDash(){
+  const p=store.get();
+  let c=0,t=0; Object.keys(TOTALS).forEach(k=>{t+=TOTALS[k]; c+=(p[k]&&p[k].c)||0;});
+  const pct=t?Math.round(c/t*100):0;
+  const ring=document.getElementById("ring");
+  ring.style.setProperty("--p",pct);
+  document.getElementById("ringpct").textContent=pct+"%";
+  const doneCount=MODULES.filter(m=>p[m.k]&&p[m.k].done).length;
+  const ttl=document.getElementById("ovtitle"), msg=document.getElementById("ovmsg");
+  if(pct===0){ ttl.textContent="Empieza tu práctica";
+    msg.textContent="Completa los módulos para ver aquí tu avance. Aprende. Aplica. Transforma."; }
+  else if(pct<60){ ttl.textContent="Vas por buen camino";
+    msg.textContent=`Has acertado ${c} de ${t}. Sigue practicando para consolidar el subjuntivo.`; }
+  else if(pct<100){ ttl.textContent="¡Gran dominio!";
+    msg.textContent=`${c} de ${t} correctas. Repasa los módulos con menor puntuación para redondear.`; }
+  else { ttl.textContent="¡Práctica completada!";
+    msg.textContent=`Dominas los ${t} ítems. Tu conocimiento se ha transformado en competencia.`; }
+
+  document.getElementById("dashlist").innerHTML=MODULES.map(m=>{
+    const st=p[m.k]; const cc=st?st.c:0; const tt=TOTALS[m.k];
+    const w=tt?Math.round(cc/tt*100):0;
+    return `<a class="drow2" href="#${m.route}">
+      <span class="dmn">${m.num}</span>
+      <div class="dinfo"><b>${esc(m.title)}</b>
+        <div class="dbar"><i style="width:${w}%"></i></div></div>
+      <span class="dscore">${st?`${cc}/${tt}`:"—"}</span>
+    </a>`;
+  }).join("");
+}
+
+/* =========================================================================
+   6. ROUTER
+   ========================================================================= */
+const ROUTES=["inicio","practica-1","practica-2","practica-3","practica-4","practica-5","practica-6","progreso"];
+function route(){
+  let h=(location.hash||"#inicio").slice(1);
+  if(!ROUTES.includes(h)) h="inicio";
+  document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+  const view=document.getElementById("view-"+h);
+  // temas por módulo (todos verdes, cohesión); data-theme no necesario aquí
+  if(h.startsWith("practica-")){ renderModule(+h.split("-")[1]-1); }
+  if(h==="progreso") renderDash();
+  if(h==="inicio") refreshMods();
+  view.classList.add("active");
+  document.querySelectorAll(".topnav a").forEach(a=>a.classList.toggle("on",a.dataset.r===h));
+  window.scrollTo({top:0,behavior:"instant" in window?"instant":"auto"});
+}
+window.addEventListener("hashchange",route);
+
+/* reset de progreso */
+document.getElementById("resetprog").addEventListener("click",()=>{
+  if(confirm("¿Reiniciar todo tu progreso de la Clase 9? Esta acción no se puede deshacer.")){
+    try{ localStorage.removeItem(PKEY); localStorage.removeItem("m6open_text"); }catch(e){}
+    // limpiar módulos renderizados para que se regeneren
+    Object.keys(rendered).forEach(k=>delete rendered[k]);
+    document.querySelectorAll('[id^="body-"]').forEach(b=>b.innerHTML="");
+    document.querySelectorAll('[id^="head-"]').forEach(b=>b.innerHTML="");
+    refreshGlobal(); refreshMods(); renderDash();
+  }
+});
+
+/* init */
+refreshGlobal(); refreshMods(); route();
+</script>
+</body>
+</html>
